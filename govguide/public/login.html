@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>تسجيل الدخول - GovGuide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h1>GovGuide</h1>
+    <h2>تسجيل الدخول</h2>
+ 
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="البريد الإلكتروني" required><br><br>
+      <input type="password" id="password" placeholder="كلمة المرور" required><br><br>
+      <button type="submit">تسجيل الدخول</button>
+    </form>
+
+    <div style="margin-top: 15px;">
+        <a href="#" id="forgotPasswordLink" style="color: #fff; font-size: 0.85em; text-decoration: none;">نسيت كلمة المرور؟</a>
+    </div>
+
+    <p id="message"></p>
+  </div>
+
+<script>
+  class LoginHandler {
+    constructor() {
+      this.form = document.getElementById("loginForm");
+      this.messageElement = document.getElementById("message");
+      this.forgotLink = document.getElementById("forgotPasswordLink");
+      this.bindEvents();
+    }
+
+    bindEvents() {
+      if (this.form) {
+        this.form.addEventListener("submit", (e) => this.handleSubmit(e));
+      }
+      if (this.forgotLink) {
+        this.forgotLink.addEventListener("click", (e) => this.handleForgotPassword(e));
+      }
+    }
+
+    async handleSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      if (!email || !password) {
+        this.showMessage("كل الحقول مطلوبة", "red");
+        return;
+      }
+
+      try {
+        const res = await fetch("/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          this.showMessage("تم تسجيل الدخول بنجاح", "#42ae7d");
+          setTimeout(() => {
+            window.location.href = "/index.html"; 
+          }, 1000);
+        } else {
+          this.showMessage(data.message || "الإيميل أو كلمة المرور غير صحيحة", "red");
+        }
+      } catch (error) {
+        this.showMessage("السيرفر لا يستجيب", "red");
+      }
+    }
+
+    
+    async handleForgotPassword(e) {
+      e.preventDefault();
+      const email = prompt("أدخل بريدك الإلكتروني المسجل:");
+      if (!email) return;
+
+      const newPassword = prompt("أدخل كلمة المرور الجديدة:");
+      if (!newPassword) return;
+
+      try {
+        const res = await fetch("/reset-password", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, newPassword })
+        });
+        const data = await res.json();
+        
+        if (res.ok) {
+          alert("تم تحديث كلمة المرور بنجاح، يمكنك الآن تسجيل الدخول.");
+        } else {
+          alert(data.message || "حدث خطأ ما");
+        }
+      } catch (error) {
+        alert("فشل الاتصال بالسيرفر");
+      }
+    }
+
+    showMessage(msg, color) {
+      this.messageElement.style.color = color;
+      this.messageElement.innerText = msg;
+    }
+  }
+
+  new LoginHandler();
+</script>
+</body>
+</html>

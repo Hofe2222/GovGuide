@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>إنشاء حساب - GovGuide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="login-container">
+    <h1>GovGuide</h1>
+    <h2>إنشاء حساب جديد</h2>
+
+    <form id="registerForm">
+      <input type="text" id="name" placeholder="الاسم الكامل" required><br><br>
+      <input type="email" id="email" placeholder="البريد الإلكتروني" required><br><br>
+      <input type="password" id="password" placeholder="كلمة المرور" required><br><br>
+      <button type="submit">تسجيل حساب جديد</button>
+    </form>
+
+    <p id="message"></p>
+    
+    <div style="margin-top: 15px;">
+        <a href="login.html" style="color: #fff; font-size: 0.9em; text-decoration: none;">لديك حساب بالفعل؟ سجل دخولك</a>
+    </div>
+  </div>
+
+  <script>
+    class RegisterHandler {
+      constructor() {
+        this.form = document.getElementById("registerForm");
+        this.messageElement = document.getElementById("message");
+        this.emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+        this.init();
+      }
+
+      init() {
+        if (this.form) {
+          this.form.addEventListener("submit", (e) => this.handleSubmit(e));
+        }
+      }
+
+      validate(name, email, password) {
+        if (name.length < 2) {
+          this.showMessage("الاسم قصير جداً", "red");
+          return false;
+        }
+        if (!this.emailPattern.test(email)) {
+          this.showMessage("البريد الإلكتروني غير صالح", "red");
+          return false;
+        }
+        if (password.length < 6) {
+          this.showMessage("كلمة المرور يجب أن تكون 6 أحرف على الأقل", "red");
+          return false;
+        }
+        return true;
+      }
+
+      async handleSubmit(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        if (!this.validate(name, email, password)) return;
+
+        try {
+          const res = await fetch("/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, email, password })
+          });
+
+          const data = await res.json();
+
+          if (res.ok) {
+            this.showMessage("تم التسجيل بنجاح! جاري تحويلك...", "#42ae7d");
+            setTimeout(() => {
+              window.location.href = "/login.html";
+            }, 1500);
+          } else {
+            this.showMessage(data.message || "حدث خطأ أثناء التسجيل", "red");
+          }
+        } catch (error) {
+          this.showMessage("السيرفر لا يستجيب، حاول لاحقاً", "red");
+        }
+      }
+
+      showMessage(msg, color) {
+        this.messageElement.style.color = color;
+        this.messageElement.innerText = msg;
+      }
+    }
+
+    
+    document.addEventListener("DOMContentLoaded", () => {
+      new RegisterHandler();
+    });
+  </script>
+
+</body>
+</html>

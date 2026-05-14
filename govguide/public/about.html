@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - GovGuide</title>
+  <style>
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0; 
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: 
+    linear-gradient(135deg, rgba(15,32,39,0.7), rgba(32,58,67,0.7)), 
+    url("background.jpeg"); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.8;
+}
+
+
+
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+      
+    }
+
+    
+    .navbar {
+      background-color: rgba(27, 67, 50, 0.6) !important; 
+    backdrop-filter: blur(12px);
+      padding: 15px 40px;
+      display: flex;
+      
+      flex-direction: row-reverse; 
+      justify-content: space-between;
+      align-items: center;
+      direction: 1tr;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .project-name {
+      color: white;
+      font-size: 1.6rem;
+      font-weight: bold;
+      
+      text-align: left;
+    }
+
+    .back-link {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      padding: 8px 20px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: 0.3s;
+    }
+
+    .back-link:hover {
+      background: white;
+      color: #1a5e20;
+    }
+
+    
+    .container {
+      max-width: 850px;
+      margin: 50px auto;
+      background-color: rgba(255, 255, 255, 0.5);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+    }
+
+    h2 { color: #1a5e20; border-bottom: 2px solid #eee; padding-bottom: 15px; text-align: center; }
+    h3 { color: #2e7d32; margin-top: 30px; }
+    
+    ul { list-style: none; padding: 0; }
+    ul li { 
+      background: #f9f9f9; 
+      margin: 10px 0; 
+      padding: 12px; 
+      border-right: 5px solid #1a5e20; 
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="project-name">GovGuide</div>
+    
+    <a href="indexx.html" class="back-link">الرجوع إلى الصفحة الرئيسية</a>
+    
+    
+  </nav>
+
+  <div class="container">
+    <h2>معلومات عن المشروع</h2>
+    <p>
+      <strong>GovGuide</strong> هو مشروع يهدف إلى مساعدة المستخدمين في تحديد الجهة الحكومية المناسبة للتعامل مع مشكلاتهم.
+    </p>
+
+    <h3>   الهدف:</h3>
+    <p>توفير وسيلة سهلة وسريعة للوصول إلى الجهة الحكومية المناسبة</p>
+
+    <h3>   التقنيات المستخدمة:</h3>
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+      <li>Node.js & Express</li>
+    </ul>
+
+    <h3>  الجهات المدعومة:</h3>
+    <ul>
+      <li>الأمن العام </li>
+        <li>بلدي</li> 
+        <li>أبشر </li> 
+        <li>وزارة التجارة </li> 
+        <li>وزارة النقل</li> 
+    </ul>
+  </div>
+
+</body>
+</html>
